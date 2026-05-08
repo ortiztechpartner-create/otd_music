@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTD Music — El Reproductor de los Artistas Independientes</title>
+    <meta name="description" content="Reproductor de música premium para artistas independientes con tres modos exclusivos: Video, Música y Karaoke. Desarrollado por Ortiz Tech Dispatch.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Cinematic Canvas (Video/Image background) -->
+    <div class="cinematic-bg" id="cinematicBg"></div>
+    <div class="cinematic-overlay"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Izquierdo (Navegación y Modos) -->
+        <aside class="sidebar" id="appSidebar">
+            <div class="logo-container">
+                <div class="logo-icon"><i data-lucide="disc" class="spin-logo"></i></div>
+                <span class="logo-text">OTD <span class="accent-text">Music</span></span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" id="menuHome">
+                    <i data-lucide="home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="#" class="menu-item" id="menuSearch">
+                    <i data-lucide="search"></i>
+                    <span>Buscar</span>
+                </a>
+                <a href="#" class="menu-item" id="menuLibrary">
+                    <i data-lucide="library"></i>
+                    <span>Tu Biblioteca</span>
+                </a>
+            </nav>
+
+            <div class="divider"></div>
+
+            <div class="mode-selector-container">
+                <p class="sidebar-section-title">Modo de Reproducción</p>
+                <div class="mode-pill-container">
+                    <button class="mode-btn active" id="btnModeMusic" title="Modo Música">
+                        <i data-lucide="music"></i>
+                        <span>Música</span>
+                    </button>
+                    <button class="mode-btn" id="btnModeVideo" title="Modo Video">
+                        <i data-lucide="tv"></i>
+                        <span>Video</span>
+                    </button>
+                    <button class="mode-btn" id="btnModeKaraoke" title="Modo Karaoke">
+                        <i data-lucide="mic"></i>
+                        <span>Karaoke</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="playlists-container">
+                <p class="sidebar-section-title">Playlists</p>
+                <button class="create-playlist-btn" id="btnCreatePlaylist">
+                    <i data-lucide="plus-circle"></i>
+                    <span>Crear Playlist</span>
+                </button>
+                <ul class="playlist-list" id="playlistList">
+                    <li class="playlist-item active-playlist" data-playlist-id="favorites">
+                        <i data-lucide="heart" class="favorite-heart-icon"></i>
+                        <span>Canciones Favoritas</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <!-- Header superior -->
+            <header class="app-header">
+                <div class="header-nav">
+                    <button class="nav-arrow" id="btnNavBack" aria-label="Atrás"><i data-lucide="chevron-left"></i></button>
+                    <button class="nav-arrow" id="btnNavForward" aria-label="Adelante"><i data-lucide="chevron-right"></i></button>
+                </div>
+
+                <div class="search-bar-container" id="searchBarContainer">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="¿Qué quieres escuchar hoy?" autocomplete="off">
+                </div>
+
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar de Víctor" class="user-avatar" id="userAvatar">
+                    <span class="user-name">Víctor Ortiz</span>
+                </div>
+            </header>
+
+            <!-- Secciones del Panel Central -->
+            <div class="content-panel" id="contentPanel">
+                <!-- VISTA 1: INICIO -->
+                <section class="view-section active-view" id="viewHome">
+                    <h1 class="welcome-title" id="welcomeText">Buenas noches</h1>
+                    
+                    <!-- Tarjetas de Acceso Rápido -->
+                    <div class="quick-grid" id="quickGrid">
+                        <!-- Generado Dinámicamente por JS -->
+                    </div>
+
+                    <div class="music-section">
+                        <h2 class="section-title">Recomendado para ti</h2>
+                        <div class="cards-grid" id="recommendedGrid">
+                            <!-- Generado Dinámicamente por JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 2: BUSCADOR / RESULTADOS -->
+                <section class="view-section" id="viewSearchResults">
+                    <h2 class="section-title">Resultados de tu búsqueda</h2>
+                    <div class="search-results-list" id="searchResultsList">
+                        <!-- Resultados de Búsqueda -->
+                    </div>
+                </section>
+
+                <!-- VISTA 3: BIBLIOTECA / PLAYLISTS -->
+                <section class="view-section" id="viewPlaylistDetails">
+                    <div class="playlist-header">
+                        <div class="playlist-cover-container">
+                            <div class="playlist-cover-fallback" id="playlistDetailsCover">
+                                <i data-lucide="music" class="playlist-fallback-icon"></i>
+                            </div>
+                        </div>
+                        <div class="playlist-info-block">
+                            <span class="playlist-type-tag">Lista de reproducción</span>
+                            <h1 class="playlist-title" id="playlistDetailsTitle">Canciones Favoritas</h1>
+                            <p class="playlist-description" id="playlistDetailsDesc">Tus canciones preferidas guardadas localmente.</p>
+                        </div>
+                    </div>
+
+                    <div class="playlist-controls">
+                        <button class="play-all-btn" id="btnPlayPlaylist">
+                            <i data-lucide="play" class="play-all-icon"></i>
+                        </button>
+                    </div>
+
+                    <div class="tracks-table-container">
+                        <div class="table-header-row">
+                            <span class="col-num">#</span>
+                            <span class="col-title">Título</span>
+                            <span class="col-album">Álbum</span>
+                            <span class="col-duration"><i data-lucide="clock"></i></span>
+                        </div>
+                        <div class="tracks-list-rows" id="playlistTracksList">
+                            <!-- Canciones de la playlist generadas por JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANELES DE MODOS ACTIVOS (Se superponen según el selector de modo) -->
+                
+                <!-- MODO VIDEO: Contenedor Adaptativo de YouTube -->
+                <div class="player-mode-panel hidden" id="panelModeVideo">
+                    <div class="video-stage">
+                        <div class="video-wrapper">
+                            <!-- El Iframe invisible de YouTube se inyectará aquí de manera controlada -->
+                            <div id="youtubeVideoPlayer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODO MÚSICA: Disco Rotatorio y Visualizador Canvas -->
+                <div class="player-mode-panel" id="panelModeMusic">
+                    <div class="music-stage">
+                        <div class="vinyl-container">
+                            <div class="vinyl-disc" id="vinylDisc">
+                                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=400&q=80" alt="Carátula del álbum" class="vinyl-cover" id="musicStageCover">
+                                <div class="vinyl-center"></div>
+                            </div>
+                        </div>
+                        <div class="visualizer-container">
+                            <canvas id="audioVisualizerCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODO KARAOKE: Letras de Canciones Sincronizadas -->
+                <div class="player-mode-panel hidden" id="panelModeKaraoke">
+                    <div class="karaoke-stage">
+                        <div class="lyrics-scroll-container" id="lyricsScrollContainer">
+                            <div class="lyrics-wrapper" id="lyricsWrapper">
+                                <p class="lyric-line no-lyrics">Selecciona una canción para comenzar el Karaoke</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Barra de Control de Audio Inferior (Player Bar) -->
+        <footer class="player-bar">
+            <!-- Izquierda: Metadatos de lo que suena -->
+            <div class="current-track-info">
+                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=100&q=80" alt="Portada actual" class="current-track-cover" id="playerCover">
+                <div class="current-track-text">
+                    <h4 class="current-track-title" id="playerTitle">Sin Reproducir</h4>
+                    <p class="current-track-artist" id="playerArtist">Selecciona una pista</p>
+                </div>
+                <button class="track-like-btn" id="btnPlayerLike" aria-label="Añadir a favoritas">
+                    <i data-lucide="heart" class="like-heart-icon"></i>
+                </button>
+            </div>
+
+            <!-- Centro: Controles Multimedia y Barra de Progreso -->
+            <div class="player-controls-container">
+                <div class="media-controls">
+                    <button class="control-btn" id="btnShuffle" title="Aleatorio"><i data-lucide="shuffle"></i></button>
+                    <button class="control-btn" id="btnPrev" title="Anterior"><i data-lucide="skip-back"></i></button>
+                    <button class="play-pause-btn" id="btnPlayPause" title="Reproducir/Pausar">
+                        <i data-lucide="play" class="play-icon-main"></i>
+                    </button>
+                    <button class="control-btn" id="btnNext" title="Siguiente"><i data-lucide="skip-forward"></i></button>
+                    <button class="control-btn" id="btnRepeat" title="Repetir"><i data-lucide="repeat"></i></button>
+                </div>
+
+                <div class="progress-bar-block">
+                    <span class="time-stamp" id="currentTimeText">0:00</span>
+                    <div class="progress-bar-track" id="progressBarTrack">
+                        <div class="progress-bar-fill" id="progressBarFill"></div>
+                        <div class="progress-handle" id="progressHandle"></div>
+                    </div>
+                    <span class="time-stamp" id="totalDurationText">0:00</span>
+                </div>
+            </div>
+
+            <!-- Derecha: Volumen y Cola de reproducción -->
+            <div class="player-utilities">
+                <button class="utility-btn" id="btnShowQueue" title="Cola de reproducción"><i data-lucide="list-music"></i></button>
+                <div class="volume-control-block">
+                    <button class="utility-btn" id="btnMute" title="Silenciar"><i data-lucide="volume-2"></i></button>
+                    <div class="volume-slider-track" id="volumeSliderTrack">
+                        <div class="volume-slider-fill" id="volumeSliderFill" style="width: 80%;"></div>
+                        <div class="volume-handle" id="volumeHandle" style="left: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script de SoundCloud Widget API -->
+    <script src="https://w.soundcloud.com/player/api.js"></script>
+    <!-- Script principal de la aplicación -->
+    <script src="app.js"></script>
+</body>
+</html>
